@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | StudentVault</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container dashboard-card">
+        <div class="avatar">
+            {{ fullname[0] | upper }}
+        </div>
+        <h1>Welcome Back, {{ fullname.split()[0] }}!</h1>
+        <p class="subtitle">You are successfully logged into the StudentVault portal.</p>
+        
+        <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(255,255,255,0.05); border-radius: 1rem; text-align: left; border: 1px solid var(--glass-border);">
+            <h3 style="font-size: 1rem; margin-bottom: 0.5rem; color: var(--primary);">Secure Status</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Your account is currently protected with SHA-256 password hashing. You have access to all student resources.</p>
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="logout-link">Securely Log Out</a>
+    </div>
+</body>
+</html>
